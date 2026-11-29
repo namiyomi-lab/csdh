@@ -316,6 +316,19 @@ function secSVG(o){
 </svg>`;
 }
 
+/* ================= ドレーン管（ステップ12・タブ1共通） =================
+   穿頭孔を通り、血腫腔の広い部分（右側）へ先端を向けた閉鎖式ドレーン。
+   管の外側には長さの目盛り、皮膚の位置に赤い印、先端近くに側孔を描く。 */
+function drainTubeSVG(){
+  return `<g transform="translate(295,71) rotate(41)">
+    <path d="M0,-84 L0,10 Q6,34 26,44 Q46,53 63,50" fill="none" stroke="#3E7CB1" stroke-width="7" stroke-linecap="round"/>
+    <path d="M0,-84 L0,10 Q6,34 26,44 Q46,53 63,50" fill="none" stroke="#9CC8EA" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+    <circle cx="45" cy="50" r="1.9" fill="#2C5F86"/><circle cx="54" cy="51" r="1.9" fill="#2C5F86"/><circle cx="61" cy="50" r="1.9" fill="#2C5F86"/>
+    <path d="M-4.5,-30 h9 M-4.5,-44 h9 M-4.5,-58 h9" stroke="#FFFFFF" stroke-width="2.2"/>
+    <path d="M-5.5,-8 h11" stroke="#D64545" stroke-width="3.2"/>
+    <text class="lbl" x="16" y="-62" font-size="12.5">ドレーンを留置</text></g>`;
+}
+
 /* ================= CT風SVG ================= */
 function ctSVG(t){
   const cx=210, cy=170, shift=t*12;
@@ -416,7 +429,10 @@ const PHASES = [
   {until:-1,   msg:'最後に閉鎖式ドレーンを血腫腔に残し、残った血腫が少しずつ出るようにします。これが手術の目的です。'}
 ];
 function render1(){
-  $('#secStage1').innerHTML = secSVG({t:t1, labels:true, uid:'a'});
+  const showDrain = t1 <= 0.1;
+  $('#secStage1').innerHTML = secSVG({t:t1, labels:true, uid:'a',
+    hole: showDrain ? 'open' : 'none',
+    overlay: showDrain ? drainTubeSVG() : ''});
   $('#ctStage1').innerHTML = ctSVG(t1);
 }
 function msgFor(t){

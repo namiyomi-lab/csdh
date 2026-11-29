@@ -331,6 +331,19 @@ function secSVG(o){
 </svg>`;
 }
 
+/* ================= ドレーン管（ステップ12・タブ1共通） =================
+   穿頭孔を通り、血腫腔の広い部分（右側）へ先端を向けた閉鎖式ドレーン。
+   管の外側には長さの目盛り、皮膚の位置に赤い印、先端近くに側孔を描く。 */
+function drainTubeSVG(){
+  return `<g transform="translate(295,71) rotate(41)">
+    <path d="M0,-84 L0,10 Q6,34 26,44 Q46,53 63,50" fill="none" stroke="#3E7CB1" stroke-width="7" stroke-linecap="round"/>
+    <path d="M0,-84 L0,10 Q6,34 26,44 Q46,53 63,50" fill="none" stroke="#9CC8EA" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+    <circle cx="45" cy="50" r="1.9" fill="#2C5F86"/><circle cx="54" cy="51" r="1.9" fill="#2C5F86"/><circle cx="61" cy="50" r="1.9" fill="#2C5F86"/>
+    <path d="M-4.5,-30 h9 M-4.5,-44 h9 M-4.5,-58 h9" stroke="#FFFFFF" stroke-width="2.2"/>
+    <path d="M-5.5,-8 h11" stroke="#D64545" stroke-width="3.2"/>
+    <text class="lbl" x="16" y="-62" font-size="12.5">ドレーンを留置</text></g>`;
+}
+
 /* ================= CT風SVG ================= */
 function ctSVG(t){
   const cx=210, cy=170, shift=t*12;
@@ -431,7 +444,10 @@ const PHASES = [
   {until:-1,   msg:'最後に閉鎖式ドレーンを血腫腔に残し、残った血腫が少しずつ出るようにします。これが手術の目的です。'}
 ];
 function render1(){
-  $('#secStage1').innerHTML = secSVG({t:t1, labels:true, uid:'a'});
+  const showDrain = t1 <= 0.1;
+  $('#secStage1').innerHTML = secSVG({t:t1, labels:true, uid:'a',
+    hole: showDrain ? 'open' : 'none',
+    overlay: showDrain ? drainTubeSVG() : ''});
   $('#ctStage1').innerHTML = ctSVG(t1);
 }
 function msgFor(t){
@@ -585,23 +601,28 @@ function stepOverlay(i){
       <rect x="-14" y="-98" width="28" height="46" rx="6" fill="#EAF6FF" stroke="#38302B" stroke-width="2.2"/>
       <rect x="-14" y="-76" width="28" height="24" fill="#BFE3F2"/>
       <rect x="-4" y="-110" width="8" height="12" fill="#9AA0A6"/>
-      <path d="M0,-52 L0,14" stroke="#7FB3C8" stroke-width="4.4"/>
+      <path d="M0,-52 L0,10 Q6,34 26,44 Q46,53 63,50" fill="none" stroke="#5B9BBF" stroke-width="6" stroke-linecap="round"/>
+      <path class="flow" d="M0,-52 L0,10 Q6,34 26,44 Q46,53 63,50" fill="none" stroke="#EAF7FF" stroke-width="2.4" stroke-linecap="round"/>
       <text class="lbl" x="20" y="-70" font-size="12.5">温生食で洗浄</text></g>
-      <path class="flow" d="M238,120 q34,10 44,34 M226,196 q30,16 52,6" fill="none" stroke="#9CCFE8" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+      <path class="flow" d="M238,120 q34,10 44,34 M226,196 q30,16 52,6" fill="none" stroke="#9CCFE8" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
       <path class="flow" d="M0,-2 C 14,-22 27,-32 31,-56" fill="none" stroke="#C9A184" stroke-width="6" stroke-linecap="round" transform="${SITE}" opacity="0.8"/>`;
-    case 11: return `<g transform="${SITE}">
-      <path d="M0,-80 L0,8 Q2,34 -12,52 Q-28,68 -48,72" fill="none" stroke="#3E7CB1" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="-34" cy="64" r="2.1" fill="#3E7CB1"/><circle cx="-44" cy="70" r="2.1" fill="#3E7CB1"/>
-      <text class="lbl" x="14" y="-56" font-size="12.5">ドレーンを留置</text></g>`;
-    case 12: return `<path d="M322,86 q12,-18 7,-38" fill="none" stroke="#3E7CB1" stroke-width="6" stroke-linecap="round"/>
-      <text class="lbl" x="290" y="40" font-size="11.5">ドレーンは別切開から</text>`;
-    case 13: return `<path d="M328,54 C 384,92 376,150 368,198" fill="none" stroke="#3E7CB1" stroke-width="6"/>
-      <rect x="318" y="52" width="26" height="15" rx="3" fill="#F3E3C0" stroke="#C9A86A" stroke-width="1.4" transform="rotate(24 331 59)"/>
-      <g>
-        <rect x="330" y="198" width="76" height="106" rx="12" fill="#FDFEFE" stroke="#38302B" stroke-width="2.4" opacity="0.94"/>
-        <rect x="335" y="262" width="66" height="37" rx="8" fill="#7C2D1E" opacity="0.88"/>
-        <text class="lbl" x="258" y="322" font-size="12.5">閉鎖式バッグ（吸引なし）</text>
-      </g>`;
+    case 11: return drainTubeSVG();
+    case 12: return `<path d="M320,99 L334,88" stroke="#7A4A2E" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M317,105 C 323,97 329,92 336,80 C 344,67 349,55 351,42" fill="none" stroke="#3E7CB1" stroke-width="7" stroke-linecap="round"/>
+      <path d="M317,105 C 323,97 329,92 336,80 C 344,67 349,55 351,42" fill="none" stroke="#9CC8EA" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+      <text class="lbl" x="252" y="30" font-size="11.5">ドレーンは別切開から</text>`;
+    case 13: return `<g>
+        <rect x="330" y="216" width="76" height="96" rx="12" fill="#FDFEFE" stroke="#38302B" stroke-width="2.4" opacity="0.94"/>
+        <rect x="335" y="260" width="66" height="47" rx="8" fill="#7C2D1E" opacity="0.88"/>
+        <rect x="360" y="206" width="14" height="12" fill="#FDFEFE" stroke="#38302B" stroke-width="2"/>
+        <text class="lbl" x="250" y="330" font-size="12.5">閉鎖式バッグ（吸引なし）</text>
+      </g>
+      <path d="M320,99 L334,88" stroke="#7A4A2E" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M317,105 C 326,95 338,94 346,106 C 354,118 356,132 358,150 C 361,176 364,196 367,214" fill="none" stroke="#3E7CB1" stroke-width="7" stroke-linecap="round"/>
+      <path d="M317,105 C 326,95 338,94 346,106 C 354,118 356,132 358,150 C 361,176 364,196 367,214" fill="none" stroke="#9CC8EA" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+      <path d="M319,87 l15,13 M334,87 l-14,13" stroke="#38302B" stroke-width="2.2"/>
+      <circle cx="336" cy="85" r="2.2" fill="#38302B"/>
+      <rect x="332" y="105" width="32" height="14" rx="3" fill="#F3E3C0" stroke="#C9A86A" stroke-width="1.4" opacity="0.95" transform="rotate(14 348 112)"/>`;
     default: return '';
   }
 }
